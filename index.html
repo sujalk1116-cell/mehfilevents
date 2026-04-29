@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Mehfil Events | Event Management</title>
+  <!-- Google Fonts + Font Awesome CDN -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0e14;
+      color: #eef2f8;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .logo, .nav-links a {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ========= DARK SOPHISTICATED THEME (Charcoal + Gold) ========= */
+    .navbar {
+      background: rgba(8, 11, 18, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(212, 175, 118, 0.3);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #E4B363 0%, #C49A45 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 0.75rem;
+      font-family: 'Inter', sans-serif;
+      color: #B9A06C;
+      display: block;
+      letter-spacing: 1px;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #e0d6c6;
+      font-size: 1rem;
+      transition: 0.3s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .nav-links a:hover {
+      color: #E4B363;
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.7rem;
+      cursor: pointer;
+      color: #E4B363;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(95deg, #C9A145, #AF852F);
+      border: none;
+      color: #0a0c10;
+      padding: 12px 32px;
+      font-weight: 700;
+      border-radius: 40px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-block;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(95deg, #D9AE4F, #C49A3A);
+      transform: scale(1.02);
+      box-shadow: 0 8px 18px rgba(196, 154, 69, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #C9A145;
+      color: #E4B363;
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: #C9A145;
+      color: #0a0c10;
+      border-color: #C9A145;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at 15% 20%, #111822, #05080e);
+      padding: 90px 0 100px;
+      border-bottom: 1px solid #1f2833;
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .hero-content {
+      flex: 1.2;
+    }
+
+    .hero-badge {
+      background: rgba(196, 154, 69, 0.15);
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #E4B363;
+      margin-bottom: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #f5efe7;
+      margin-bottom: 20px;
+    }
+
+    .hero-highlight {
+      color: #E4B363;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #bbc3cc;
+      margin-bottom: 32px;
+      max-width: 550px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 20px;
+    }
+    .stat-item h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #E4B363;
+    }
+    .stat-item p {
+      font-size: 0.9rem;
+      color: #a0abb8;
+    }
+
+    .hero-image {
+      flex: 0.8;
+      background: #10161f;
+      border-radius: 32px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.6);
+      border: 1px solid #2c3846;
+    }
+    .hero-image i {
+      font-size: 7rem;
+      color: #E4B363;
+    }
+
+    /* Section headers */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #F0E6D8;
+      position: relative;
+      display: inline-block;
+    }
+    .section-header h2:after {
+      content: '';
+      width: 70px;
+      height: 3px;
+      background: #E4B363;
+      display: block;
+      margin: 14px auto 0;
+      border-radius: 4px;
+    }
+    .section-sub {
+      color: #A9B4C4;
+      max-width: 650px;
+      margin: 16px auto 0;
+      font-size: 1.05rem;
+    }
+
+    /* ONLY 3 SERVICE CARDS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: #111722;
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid #2a3442;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: #E4B363;
+      background: #141c28;
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.6);
+    }
+    .service-icon {
+      background: #1e2a38;
+      width: 90px;
+      height: 90px;
+      line-height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 24px;
+      border: 1px solid #3e4d5e;
+    }
+    .service-icon i {
+      font-size: 2.9rem;
+      color: #E4B363;
+    }
+    .service-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      color: #f0e2d0;
+    }
+    .service-card p {
+      color: #B7C2CF;
+      margin-bottom: 24px;
+      font-size: 0.98rem;
+    }
+    /* Blinking arrow animation */
+    .blink-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #E4B363;
+      transition: 0.2s;
+      text-decoration: none;
+      background: rgba(228, 179, 99, 0.08);
+      padding: 8px 20px;
+      border-radius: 40px;
+    }
+    .blink-arrow i {
+      animation: blinkMove 1.2s infinite;
+      font-size: 0.85rem;
+    }
+    @keyframes blinkMove {
+      0% { opacity: 0.5; transform: translateX(0);}
+      50% { opacity: 1; transform: translateX(6px);}
+      100% { opacity: 0.5; transform: translateX(0);}
+    }
+    .blink-arrow:hover i {
+      animation: none;
+      transform: translateX(6px);
+    }
+    .blink-arrow:hover {
+      background: rgba(228, 179, 99, 0.2);
+    }
+
+    /* Why Choose Us */
+    .why-section {
+      background: #0d1118;
+      border-top: 1px solid #1e2a36;
+      border-bottom: 1px solid #1e2a36;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .feature {
+      background: #111722;
+      padding: 30px 20px;
+      border-radius: 24px;
+      text-align: center;
+      transition: 0.2s;
+      border: 1px solid #28313e;
+    }
+    .feature i {
+      font-size: 2.2rem;
+      color: #E4B363;
+      margin-bottom: 18px;
+    }
+    .feature h4 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: #e7ddcf;
+    }
+
+    /* Detailed services */
+    .detailed-services {
+      background: #090d14;
+    }
+    .service-detail-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+    .detail-item {
+      display: flex;
+      gap: 28px;
+      background: #111722;
+      border-radius: 28px;
+      padding: 28px 32px;
+      flex-wrap: wrap;
+      align-items: center;
+      border-left: 6px solid #E4B363;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.3);
+      transition: 0.2s;
+    }
+    .detail-icon {
+      font-size: 2.8rem;
+      min-width: 70px;
+      text-align: center;
+      color: #E4B363;
+    }
+    .detail-text {
+      flex: 1;
+    }
+    .detail-text h3 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #F0E2CF;
+    }
+    .detail-text p {
+      color: #BBC7D4;
+      line-height: 1.5;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(125deg, #0a0f18, #030507);
+      text-align: center;
+      border-top: 1px solid #2c3846;
+    }
+    .cta h2 {
+      font-size: 2.3rem;
+      margin-bottom: 16px;
+      color: #f2e6d8;
+    }
+
+    /* contact section with team cards */
+    .contact-section {
+      background: #090d14;
+    }
+    .contact-card {
+      background: #111722;
+      border-radius: 42px;
+      padding: 48px 36px;
+      text-align: center;
+      border: 1px solid #2c3645;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .team-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 40px;
+      margin-bottom: 30px;
+    }
+    .team-member {
+      background: #1a222e;
+      padding: 28px 24px;
+      border-radius: 36px;
+      width: 260px;
+      transition: 0.25s;
+      border: 1px solid #3a4658;
+      text-align: center;
+    }
+    .team-member:hover {
+      transform: translateY(-6px);
+      border-color: #E4B363;
+    }
+    .team-member i {
+      font-size: 2.5rem;
+      color: #E4B363;
+      margin-bottom: 16px;
+    }
+    .team-member h4 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: #f0e2d0;
+    }
+    .team-member .role {
+      font-size: 0.85rem;
+      color: #E4B363;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .team-member .phone {
+      font-size: 1rem;
+      word-break: break-word;
+    }
+    .team-member .phone a {
+      color: #cbd5e3;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .team-member .phone a:hover {
+      color: #E4B363;
+    }
+    .contact-options {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #2c3645;
+    }
+    .contact-method {
+      background: #1a222e;
+      padding: 28px 32px;
+      border-radius: 36px;
+      width: 270px;
+      transition: 0.25s;
+      border: 1px solid #3a4658;
+    }
+    .contact-method:hover {
+      transform: translateY(-6px);
+      border-color: #E4B363;
+    }
+    .contact-method i {
+      font-size: 2.8rem;
+      color: #E4B363;
+      margin-bottom: 16px;
+    }
+    .contact-method h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    .contact-method p {
+      font-size: 1rem;
+      word-break: break-word;
+      color: #cbd5e3;
+    }
+    .contact-method a {
+      color: #E4B363;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px dashed #C9A145;
+    }
+    .contact-method a:hover {
+      color: #f5cf8c;
+    }
+
+    /* Footer */
+    footer {
+      background: #05070c;
+      color: #b9c2ce;
+      padding: 48px 0 32px;
+      border-top: 1px solid #1c2532;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col {
+      flex: 1;
+      min-width: 180px;
+    }
+    .footer-col h4 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: #E4B363;
+    }
+    .footer-col p, .footer-col ul {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      opacity: 0.8;
+    }
+    .footer-col ul {
+      list-style: none;
+    }
+    .footer-col ul li {
+      margin: 8px 0;
+    }
+    .footer-col ul li i {
+      width: 24px;
+      color: #E4B363;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid #1f2a38;
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        background: #0f141c;
+        padding: 20px 0;
+        margin-top: 15px;
+        gap: 1rem;
+        border-radius: 28px;
+        text-align: center;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .container {
+        padding: 0 24px;
+      }
+      .hero-grid {
+        flex-direction: column;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .team-member {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo">
+        <h1>Mehfil Events</h1>
+        <span>Creating Unforgettable Experiences</span>
+      </div>
+      <div class="menu-toggle" id="mobile-menu">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#detailed">Portfolio Details</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact" style="border:1px solid #E4B363; padding: 6px 14px; border-radius: 30px;">Book Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge"><i class="fas fa-crown"></i> MEHFIL EVENTS</div>
+          <h1>Where <span class="hero-highlight">Elegance</span> Meets <br>Extraordinary Celebrations</h1>
+          <p>Complete event solutions with professionalism, creativity and flawless execution. From intimate gatherings to grand galas — we craft magic.</p>
+          <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="#contact" class="btn-primary">📅 Plan Your Event</a>
+            <a href="#services" class="btn-outline">Explore Services</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><h3>10+</h3><p>Premium Events</p></div>
+            <div class="stat-item"><h3>100%</h3><p>Satisfaction</p></div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <i class="fas fa-glass-cheers"></i>
+          <i class="fas fa-music" style="font-size: 3rem; display: block; margin-top: 12px;"></i>
+          <p style="margin-top: 16px; font-weight: 500; color:#B9A06C;">Luxury • Tradition • Perfection</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONLY 3 SERVICE CARDS -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Core Services</h2>
+          <div class="section-sub">Tailored excellence for every occasion — three pillars of perfection</div>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-utensils"></i></div>
+            <h3>Dinner & Catering</h3>
+            <p>High-quality food arrangements with customized menus. Multi-cuisine options, live stations, and gourmet presentation.</p>
+            <a href="#detailed" class="blink-arrow">Discover <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-microphone-alt"></i></div>
+            <h3>Entertainment</h3>
+            <p>Singers, dancers, live acts — vibrant performances to captivate your guests and create electric atmosphere.</p>
+            <a href="#detailed" class="blink-arrow">Discover <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="service-card">
+            <div class="service-icon"><i class="fas fa-building"></i></div>
+            <h3>Ambience & Security</h3>
+            <p>Elegant decor, complete hall management, seating, lighting, stage design & professional security staff for controlled events.</p>
+            <a href="#detailed" class="blink-arrow">Discover <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="why-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Choose Mehfil Events</h2>
+          <div class="section-sub">Passion, precision, and personalized service for every celebration</div>
+        </div>
+        <div class="features-grid">
+          <div class="feature"><i class="fas fa-users"></i><h4>Professional Team</h4><p>Experienced coordinators & creative experts.</p></div>
+          <div class="feature"><i class="fas fa-crown"></i><h4>Complete Solutions</h4><p>360° event management from concept to final touch.</p></div>
+          <div class="feature"><i class="fas fa-coins"></i><h4>Custom Packages</h4><p>Tailored budgets for premium quality.</p></div>
+          <div class="feature"><i class="fas fa-heart"></i><h4>Customer First</h4><p>High-quality service & unmatched satisfaction.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed services -->
+    <section id="detailed" class="detailed-services">
+      <div class="container">
+        <div class="section-header">
+          <h2>Complete Service Details</h2>
+          <div class="section-sub">Every element refined to perfection — our flagship offerings</div>
+        </div>
+        <div class="service-detail-grid">
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-utensil-spoon"></i></div>
+            <div class="detail-text">
+              <h3>🍽️ Dinner & Catering Services</h3>
+              <p>High-quality food arrangements with customized menus. Multi-cuisine options, live stations, and dessert bars. Our culinary team delivers gourmet experiences with hygiene, style, and taste.</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-user-shield"></i></div>
+            <div class="detail-text">
+              <h3>🛡️ Security Services</h3>
+              <p>Professional security staff ensuring safe and controlled events. Our trained personnel manage access control, crowd flow, and emergency response for complete peace of mind.</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-music"></i></div>
+            <div class="detail-text">
+              <h3>🎤 Entertainment</h3>
+              <p>Singers, dancers, and live performances for truly engaging events. Choose from classical to contemporary acts, interactive shows, and celebrity artists — every moment electric.</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-gem"></i></div>
+            <div class="detail-text">
+              <h3>✨ Decorations</h3>
+              <p>Elegant and themed event decoration setups. Our designers turn venues into dreamscapes — floral chandeliers, dramatic drapery, fairy lights & bespoke props for any theme.</p>
+            </div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-chalkboard-user"></i></div>
+            <div class="detail-text">
+              <h3>🏛️ Event Hall Management</h3>
+              <p>Complete hall setup including seating, lighting, and stage design. We manage venue layout, audio-visual equipment, acoustics, and comfortable seating arrangements.</p>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top: 48px; background: #0f1722; border-radius: 32px; padding: 28px; text-align: center; border:1px solid #2a3444;">
+          <p style="font-size: 1.1rem;"><strong><i class="fas fa-check-circle" style="color:#E4B363;"></i> End-to-End Event Solutions:</strong> From anniversaries to corporate galas — Mehfil Events delivers timeless memories with elegance & professionalism.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <h2>Let's Create Your Unforgettable Story</h2>
+        <p style="margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; color: #C5D0DD;">Book Mehfil Events for your next occasion and make it truly spectacular — elegance, creativity, and professionalism guaranteed.</p>
+        <a href="#contact" class="btn-primary" style="background: #DFB155; color:#0c0f14;">Start Planning →</a>
+      </div>
+    </section>
+
+    <!-- Contact Section: Team Members + Email/WhatsApp -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Get In Touch</h2>
+          <div class="section-sub">Reach out to our leadership team directly</div>
+        </div>
+        <div class="contact-card">
+          <h3 style="font-size: 1.8rem; margin-bottom: 12px; color:#EADABC;">Our Management Team</h3>
+          <p style="margin-bottom: 20px;">Connect with our experts for personalized event planning</p>
+          
+          <!-- CEO, Director, Manager Cards with numbers -->
+          <div class="team-contacts">
+            <div class="team-member">
+              <i class="fas fa-user-tie"></i>
+              <h4>Awais</h4>
+              <div class="role">CEO & Founder</div>
+              <div class="phone"><i class="fas fa-phone-alt"></i> <a href="tel:03353396752">0335 3396752</a></div>
+            </div>
+            <div class="team-member">
+              <i class="fas fa-user-graduate"></i>
+              <h4>Hasnain Pirzada</h4>
+              <div class="role">Director</div>
+              <div class="phone"><i class="fas fa-phone-alt"></i> <a href="tel:03344087401">0334 4087401</a></div>
+            </div>
+            <div class="team-member">
+              <i class="fas fa-chalkboard-user"></i>
+              <h4>Tushal Kumar</h4>
+              <div class="role">Manager</div>
+              <div class="phone"><i class="fas fa-phone-alt"></i> <a href="tel:03143019390">0314 3019390</a></div>
+            </div>
+          </div>
+
+          <!-- Email & WhatsApp options -->
+          <div class="contact-options">
+            <div class="contact-method">
+              <i class="fas fa-envelope"></i>
+              <h3>Email Us</h3>
+              <p><a href="mailto:gamerzboy456@gmail.com">gamerzboy456@gmail.com</a></p>
+              <p style="font-size: 0.85rem; margin-top: 12px;">For inquiries, quotes & bookings</p>
+            </div>
+            <div class="contact-method">
+              <i class="fab fa-whatsapp"></i>
+              <h3>WhatsApp</h3>
+              <p><a href="https://wa.me/923344087401?text=Hello%20Mehfil%20Events%2C%20I%20want%20to%20plan%20an%20event" target="_blank">0334 4087401</a></p>
+              <p style="font-size: 0.85rem; margin-top: 12px;">Chat instantly with our team</p>
+            </div>
+          </div>
+          <p style="margin-top: 40px; font-size: 0.9rem; opacity: 0.7;"><i class="fas fa-clock"></i> 24/7 Availability | Let's craft magic together.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3 style="color:#E4B363; font-size: 1.8rem;">Mehfil Events</h3>
+          <p>Creating Unforgettable Experiences with elegance, creativity & professionalism.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><i class="fas fa-chevron-right" style="font-size: 10px;"></i> <a href="#home" style="color:#b9c2ce; text-decoration: none;">Home</a></li>
+            <li><i class="fas fa-chevron-right"></i> <a href="#services" style="color:#b9c2ce; text-decoration: none;">Services</a></li>
+            <li><i class="fas fa-chevron-right"></i> <a href="#why-us" style="color:#b9c2ce; text-decoration: none;">Why Us</a></li>
+            <li><i class="fas fa-chevron-right"></i> <a href="#detailed" style="color:#b9c2ce; text-decoration: none;">Portfolio</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Core Services</h4>
+          <p>Catering | Entertainment | Decor | Security | Hall Mgmt</p>
+          <p style="margin-top: 12px;">Custom packages & premium quality.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p><i class="fas fa-envelope"></i> gamerzboy456@gmail.com</p>
+          <p><i class="fas fa-phone-alt"></i> CEO: 0335 3396752</p>
+          <p><i class="fab fa-whatsapp"></i> Director: 0334 4087401</p>
+          <p><i class="fas fa-clock"></i> 24/7 Available</p>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>© 2025 Mehfil Events — Premium Event Management. Unforgettable Experiences, Every Time.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('mobile-menu');
+    const navLinks = document.getElementById('nav-links');
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === "#" || href === "") return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+          if (navLinks.classList.contains('active')) navLinks.classList.remove('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
